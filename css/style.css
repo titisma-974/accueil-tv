@@ -1,67 +1,48 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html, body {
+html, body { width: 100%; height: 100%; overflow: hidden; background: #1b1626; }
+/* Tout est dessiné en 1920x1080 puis mis à l'échelle de l'écran (main.js) */
+#stage {
+    position: absolute; left: 0; top: 0;
     width: 1920px; height: 1080px; overflow: hidden;
-    background: #0b0b10; color: #f4efe6;
+    -webkit-transform-origin: 0 0; transform-origin: 0 0;
+    color: #fffaf4;
     font-family: "Zen Kaku Gothic New", "SamsungOne", Helvetica, Arial, sans-serif;
 }
-
-/* Paysages : une scène par div, fondu enchaîné */
-#scenes { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
-.scene {
-    position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
-    opacity: 0; transition: opacity 4s ease;
-}
-.scene.on { opacity: 1; }
-.scene svg { position: absolute; left: -120px; top: 0; }
-.layer { -webkit-animation: drift 90s ease-in-out infinite alternate; animation: drift 90s ease-in-out infinite alternate; }
-.layer.l2 { -webkit-animation-duration: 70s; animation-duration: 70s; }
-.layer.l3 { -webkit-animation-duration: 50s; animation-duration: 50s; }
-.layer.l4 { -webkit-animation-duration: 36s; animation-duration: 36s; }
-@-webkit-keyframes drift { from { -webkit-transform: translateX(0); } to { -webkit-transform: translateX(-110px); } }
-@keyframes drift { from { transform: translateX(0); } to { transform: translateX(-110px); } }
-
-.mist {
-    position: absolute; width: 1400px; height: 220px; border-radius: 50%;
-    background: radial-gradient(ellipse at center, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 70%);
-    -webkit-animation: mist 60s linear infinite; animation: mist 60s linear infinite;
-}
-@-webkit-keyframes mist { from { -webkit-transform: translateX(-1500px); } to { -webkit-transform: translateX(2000px); } }
-@keyframes mist { from { transform: translateX(-1500px); } to { transform: translateX(2000px); } }
-
+#fond { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+/* Montagne découpée : recadrée sur la zone du sommet (x 0-1400, y 370-620) */
+#montagne { position: absolute; left: 0; top: 370px; width: 1400px; height: 250px; }
+#fx { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
 #shade {
     position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
-    background: linear-gradient(to bottom, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.55) 100%);
+    background: linear-gradient(to bottom, rgba(20,14,30,0.25) 0%, rgba(20,14,30,0) 18%, rgba(20,14,30,0) 62%, rgba(15,10,22,0.6) 100%);
 }
-#fx { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
 
-/* Horloge */
-#center { position: absolute; left: 0; right: 0; top: 190px; text-align: center; }
+/* Horloge : centrée sur le sommet du Fuji (x = 603), le bas des chiffres passe derrière */
+#clockwrap { position: absolute; left: 603px; top: 232px; width: 0; }
 #clock {
-    font-family: "Zen Old Mincho", Georgia, serif;
-    font-size: 330px; line-height: 1; font-weight: 400;
-    letter-spacing: 4px;
-    text-shadow: 0 0 40px rgba(0,0,0,0.35), 0 0 120px rgba(255,255,255,0.12);
-}
-#clock .d { display: inline-block; width: 0.62em; position: relative; }
-#clock .d span { display: inline-block; }
-#sep { display: inline-block; width: 0.35em; opacity: 0.6;
-    -webkit-animation: breathe 4s ease-in-out infinite; animation: breathe 4s ease-in-out infinite; }
-@-webkit-keyframes breathe { 0%,100% { opacity: 0.25; } 50% { opacity: 0.8; } }
-@keyframes breathe { 0%,100% { opacity: 0.25; } 50% { opacity: 0.8; } }
-
-/* Chiffre qui part en fumée / chiffre qui apparaît */
-.smoke-out {
     position: absolute; left: 0; top: 0;
+    -webkit-transform: translateX(-50%); transform: translateX(-50%);
+    white-space: nowrap;
+    font-family: "Shippori Mincho", "Noto Serif JP", Georgia, serif;
+    font-size: 300px; line-height: 1; font-weight: 400;
+    color: #fffaf4;
+}
+#clock .d { display: inline-block; width: 0.58em; text-align: center; position: relative; }
+#clock .d span { display: inline-block; }
+#sep { display: inline-block; width: 0.3em; text-align: center; }
+
+.smoke-out {
+    position: absolute; left: 0; right: 0; top: 0;
     -webkit-animation: smoke 2.2s ease-out forwards; animation: smoke 2.2s ease-out forwards;
 }
 .smoke-in { -webkit-animation: appear 1.6s ease-out; animation: appear 1.6s ease-out; }
 @-webkit-keyframes smoke {
     0% { opacity: 1; -webkit-filter: blur(0); -webkit-transform: translate(0,0) scale(1); }
-    100% { opacity: 0; -webkit-filter: blur(28px); -webkit-transform: translate(30px,-140px) scale(1.25) skewX(-12deg); }
+    100% { opacity: 0; -webkit-filter: blur(28px); -webkit-transform: translate(30px,-140px) scale(1.2) skewX(-12deg); }
 }
 @keyframes smoke {
     0% { opacity: 1; filter: blur(0); transform: translate(0,0) scale(1); }
-    100% { opacity: 0; filter: blur(28px); transform: translate(30px,-140px) scale(1.25) skewX(-12deg); }
+    100% { opacity: 0; filter: blur(28px); transform: translate(30px,-140px) scale(1.2) skewX(-12deg); }
 }
 @-webkit-keyframes appear {
     0% { opacity: 0; -webkit-filter: blur(20px); -webkit-transform: translateY(40px); }
@@ -73,44 +54,48 @@ html, body {
 }
 
 #date {
-    font-size: 40px; letter-spacing: 12px; text-transform: uppercase;
-    margin-top: 10px; opacity: 0.85;
-    text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+    position: absolute; left: 222px; top: 178px;
+    font-family: "Shippori Mincho", "Noto Serif JP", Georgia, serif;
+    font-size: 44px; color: #fffaf4;
+    text-shadow: 0 2px 16px rgba(30,15,40,0.35);
 }
+#date .jp { margin-left: 22px; opacity: 0.85; }
 
-#weather {
-    position: absolute; right: 110px; top: 70px; font-size: 34px;
-    text-shadow: 0 2px 14px rgba(0,0,0,0.5);
-}
-#w-temp { font-family: "Zen Old Mincho", Georgia, serif; font-size: 52px; margin-right: 14px; }
-#w-text { opacity: 0.8; }
+#weather { position: absolute; left: 1520px; top: 88px; }
+#w-city { font-size: 30px; }
+#w-line { margin-top: 2px; }
+#w-temp { font-family: "Shippori Mincho", Georgia, serif; font-size: 58px; vertical-align: middle; }
+#w-icon { display: inline-block; vertical-align: middle; margin-left: 30px; width: 52px; height: 52px; }
 
-/* Barre d'applis */
-#dock { position: absolute; left: 0; right: 0; bottom: 70px; text-align: center; }
-#rows { display: inline-block; }
-.row-title { display: none; }
-.tiles { display: flex; justify-content: center; }
+#apps { position: absolute; left: 116px; top: 726px; }
+.row-title { font-size: 28px; font-weight: 500; color: #e8553a; margin: 0 0 12px 4px; }
+.tiles { white-space: nowrap; font-size: 0; }
 .tile {
-    width: 128px; height: 128px; margin: 0 22px;
-    border-radius: 30px; overflow: hidden; position: relative;
-    border: 4px solid transparent;
-    opacity: 0.55;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.45);
-    -webkit-transition: -webkit-transform 0.2s, opacity 0.2s; transition: transform 0.2s, opacity 0.2s;
+    display: inline-block; vertical-align: top; position: relative;
+    width: 218px; height: 140px; margin-right: 20px;
+    border-radius: 12px; border: 4px solid transparent;
+    text-align: center; color: #fff;
+    -webkit-transition: -webkit-transform 0.18s; transition: transform 0.18s;
 }
-.tile img { width: 120px; height: 120px; display: block; }
-.tile-name {
-    position: absolute; left: 0; right: 0; top: 0; bottom: 0;
-    display: flex; align-items: center; justify-content: center;
-    text-align: center; font-size: 22px; font-weight: 500; padding: 8px;
+.tile img {
+    display: none; width: 58px; height: 58px; border-radius: 12px;
+    margin: 16px auto 0 auto;
 }
-.tile.has-icon .tile-name { display: none; }
-.tile.focused { opacity: 1; -webkit-transform: translateY(-14px) scale(1.18); transform: translateY(-14px) scale(1.18); border-color: #f4efe6; }
-#app-name { font-size: 30px; letter-spacing: 4px; margin-top: 26px; height: 40px; text-shadow: 0 2px 14px rgba(0,0,0,0.6); }
+.tile.has-icon img { display: block; }
+.tile-name { font-size: 26px; font-weight: 500; position: absolute; left: 0; right: 0; bottom: 18px; }
+.tile.focused {
+    border-color: #fffaf4;
+    -webkit-transform: scale(1.06); transform: scale(1.06);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+}
+.tile.focused:after {
+    content: ''; position: absolute; left: 50%; bottom: -26px; width: 40px; height: 5px;
+    margin-left: -20px; border-radius: 3px; background: #fffaf4;
+}
 
 #toast {
-    position: absolute; left: 50%; top: 60px; -webkit-transform: translateX(-50%); transform: translateX(-50%);
-    background: rgba(20,20,26,0.85); font-size: 28px; padding: 16px 34px; border-radius: 12px;
+    position: absolute; left: 50%; top: 40px; -webkit-transform: translateX(-50%); transform: translateX(-50%);
+    background: rgba(20,14,30,0.85); font-size: 26px; padding: 14px 30px; border-radius: 10px;
     opacity: 0; -webkit-transition: opacity 0.2s; transition: opacity 0.2s;
 }
 #toast.show { opacity: 1; }
