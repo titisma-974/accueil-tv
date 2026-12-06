@@ -1,0 +1,44 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #14161a;
+    color: #eceae4;
+    font-family: "SamsungOne", "Segoe UI", Helvetica, Arial, sans-serif;
+}
+#top {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    padding: 90px 140px 0 140px;
+}
+#clock { font-size: 150px; font-weight: 300; line-height: 1; letter-spacing: -4px; }
+#date { font-size: 40px; color: #a8a59c; margin-top: 18px; }
+#weather { text-align: right; }
+#w-temp { font-size: 96px; font-weight: 300; line-height: 1; }
+#w-text { font-size: 34px; color: #a8a59c; margin-top: 12px; }
+#w-city { font-size: 26px; color: #6e6b64; margin-top: 6px; }
+#rows { padding: 80px 140px 0 140px; }
+.row { margin-bottom: 56px; }
+.row-title { font-size: 30px; color: #8d8a82; margin-bottom: 22px; }
+.tiles { display: flex; }
+.tile {
+    width: 300px; height: 170px; margin-right: 36px;
+    border-radius: 14px;
+    display: flex; align-items: flex-end;
+    padding: 22px 26px;
+    opacity: 0.72;
+    transition: transform 0.15s, opacity 0.15s;
+    border: 4px solid transparent;
+}
+.tile.focused {
+    opacity: 1;
+    transform: scale(1.08);
+    border-color: #f4f1ea;
+}
+.tile-name { font-size: 34px; font-weight: 600; color: #fff; }
+#toast {
+    position: absolute; left: 50%; bottom: 70px;
+    transform: translateX(-50%);
+    background: #2a2d33; color: #eceae4;
+    font-size: 30px; padding: 18px 36px; border-radius: 10px;
+    opacity: 0; transition: opacity 0.2s;
+}
+#toast.show { opacity: 1; }

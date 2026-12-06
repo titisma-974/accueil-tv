@@ -1,0 +1,10 @@
+{
+  "name": "accueil-tv",
+  "version": "1.0.0",
+  "description": "Accueil perso pour Smart Monitor Samsung, module TizenBrew.",
+  "packageType": "app",
+  "appName": "Accueil",
+  "appPath": "index.html",
+  "keys": [],
+  "serviceFile": "service.js"
+}
