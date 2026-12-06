@@ -7,7 +7,6 @@
     var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet',
                 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 
-    var JOURS_JP = ['日曜日', '月曜日', '火曜日', '水曜日', '木曜日', '金曜日', '土曜日'];
     var hasTizen = typeof tizen !== 'undefined';
     // TizenBrew sert les modules sur 127.0.0.1 sans l'objet tizen :
     // on demande alors au service (service.js) de lancer l'appli.
@@ -81,8 +80,7 @@
         setDigit('h1', hh.charAt(0)); setDigit('h2', hh.charAt(1));
         setDigit('m1', mm.charAt(0)); setDigit('m2', mm.charAt(1));
         document.getElementById('date').innerHTML =
-            JOURS[d.getDay()] + ' ' + d.getDate() + ' ' + MOIS[d.getMonth()] +
-            '<span class="jp">· ' + JOURS_JP[d.getDay()] + '</span>';
+            JOURS[d.getDay()] + ' ' + d.getDate() + ' ' + MOIS[d.getMonth()];
     }
 
     // ---------- Météo ----------
@@ -138,11 +136,11 @@
         toastTimer = setTimeout(function () { el.className = ''; }, 2500);
     }
 
-    function addIcon(tile, id) {
+    // Logo de la tuile ; s'il ne charge pas, la tuile garde juste le nom
+    function addLogo(tile, src) {
         var img = document.createElement('img');
-        img.style.display = 'none';
-        img.onload = function () { img.style.display = 'block'; tile.className = tile.className + ' has-icon'; };
-        img.src = ICONS + encodeURIComponent(id);
+        img.onload = function () { tile.className = tile.className + ' has-icon'; };
+        img.src = src;
         tile.insertBefore(img, tile.firstChild);
     }
 
@@ -168,7 +166,7 @@
                 name.className = 'tile-name';
                 name.innerHTML = t.nom;
                 tile.appendChild(name);
-                if (t.id && onTv) { addIcon(tile, t.id); }
+                if (t.logo) { addLogo(tile, t.logo); }
                 line.appendChild(tile);
                 rowTiles.push(tile);
             }
